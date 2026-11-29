@@ -95,7 +95,7 @@ FlickTrove is not just a tracker — it's a personal cinema companion custom-bui
     </td>
     <td width="50%" valign="top">
       <h3>🎭 Diegetic Chronological Sagas</h3>
-      Experience 8 flagship sagas (<strong>MCU</strong> with 85 items, <strong>Star Wars Canon</strong> with 27 items, <strong>Middle-earth</strong>, <strong>MonsterVerse</strong>, <strong>Alien</strong>, <strong>Predator</strong>, <strong>The Conjuring</strong>, and <strong>Wizarding World</strong>) in true in-universe story order. TV series split diegetically across their canonical chronology with scoped season badges (<code>[📺 STAGIONE 1]</code>) and 800+ global aliases.
+      Experience 11 flagship sagas (<strong>MCU</strong> with 85 items, <strong>Star Wars Canon</strong> with 27 items, <strong>Middle-earth</strong>, <strong>MonsterVerse</strong>, <strong>Alien</strong>, <strong>Predator</strong>, <strong>The Conjuring</strong>, <strong>Wizarding World</strong>, <strong>The Boys Universe</strong>, <strong>Westeros</strong>, and <strong>Jurassic Universe</strong>) in true in-universe story order. TV series split diegetically across their canonical chronology with scoped season badges (<code>[📺 STAGIONE 1]</code>) and 800+ global aliases.
     </td>
   </tr>
   <tr>
