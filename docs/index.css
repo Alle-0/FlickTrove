@@ -79,6 +79,29 @@ body {
 main {
   position: relative;
   z-index: 1;
+  scroll-margin-top: 100px;
+}
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100001;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--background);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 16px));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* --- GLOBAL ANIMATED GLOWS (Cyberpunk Neon Ambient) --- */
@@ -837,7 +860,6 @@ body {
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  outline: none;
   white-space: nowrap;
   transition: color 0.3s ease;
 }
@@ -2177,8 +2199,12 @@ body {
 /* Desktop defaults */
 .hamburger-menu {
   display: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   -webkit-tap-highlight-color: transparent;
-  outline: none;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -2201,7 +2227,6 @@ body {
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     backdrop-filter 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     -webkit-backdrop-filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -2228,7 +2253,6 @@ body {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
   -webkit-tap-highlight-color: transparent;
-  outline: none;
   -webkit-user-select: none;
   user-select: none;
   opacity: 0;
@@ -2265,7 +2289,6 @@ body {
   opacity: 0;
   transform: translateY(24px) scale(0.95);
   -webkit-tap-highlight-color: transparent;
-  outline: none;
   -webkit-user-select: none;
   user-select: none;
   transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -2378,11 +2401,8 @@ body {
     background: transparent !important;
   }
 
-  .hamburger-menu:focus,
   .hamburger-menu:active {
-    outline: none !important;
     background: transparent !important;
-    box-shadow: none !important;
   }
 
   /* Optimize fixed background glows on mobile to free up GPU and eliminate scroll lag */
@@ -2900,5 +2920,98 @@ body {
   .footer-links-col span {
     line-height: 1.2;
     margin: 0;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.feature-tab-btn:focus-visible {
+  outline-offset: -2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .showcase-section,
+  .portal-zoom-section,
+  .scroll-reveal-section {
+    height: auto !important;
+  }
+
+  .sticky-container,
+  .portal-sticky,
+  .reveal-sticky {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    perspective: none;
+  }
+
+  .phones-wrapper {
+    height: auto;
+    min-height: 100vh;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 40px 5%;
+  }
+
+  .phone {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .phone-frame {
+    width: clamp(150px, 24vw, 240px);
+    height: auto;
+    aspect-ratio: 7 / 15;
+  }
+
+  .phone-label {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .portal-stage {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .portal-device {
+    opacity: 0.2;
+    will-change: auto;
+  }
+
+  .portal-device img {
+    opacity: 1;
+    will-change: auto;
+  }
+
+  .reveal-word {
+    color: #fff;
+    will-change: auto;
+  }
+
+  .global-glow,
+  .marquee-track {
+    animation: none !important;
   }
 }

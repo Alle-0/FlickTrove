@@ -1,6 +1,8 @@
 // --- FLICKTROVE CINEMATIC ANIMATION ENGINE ---
 // Inspired by Awwwards-winning choreography (Lando Norris, Don't Board Me, Igloo Inc)
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Detect touch/mobile environment to preserve 100% native 60/120 FPS momentum scroll
 const isTouchDevice = ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || window.innerWidth <= 768;
 
@@ -14,7 +16,7 @@ ScrollTrigger.config({
 
 // 2. Initialize Lenis ONLY on desktop mouse pointer devices
 let lenis = null;
-if (!isTouchDevice && typeof Lenis !== 'undefined') {
+if (!isTouchDevice && !prefersReducedMotion && typeof Lenis !== 'undefined') {
   lenis = new Lenis({
     duration: 1.2,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
@@ -35,6 +37,8 @@ gsap.ticker.lagSmoothing(500, 33);
 
 // 3. Hero entrance animations using GSAP
 const initHeroAnimations = () => {
+  if (prefersReducedMotion) return;
+
   gsap.from('.hero-anim-item', {
     y: 40,
     opacity: 0,
@@ -103,6 +107,7 @@ const initHeroAnimations = () => {
 
 // --- HERO 3D INTERACTIVE PERSPECTIVE PARALLAX (IGLOO INC & LANDO NORRIS) ---
 const init3DHeroParallax = () => {
+  if (prefersReducedMotion) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
   const heroVisual = document.querySelector('.hero-visual-col');
@@ -184,6 +189,8 @@ const init3DHeroParallax = () => {
 
 // --- PHASE 2: SHOWCASE ANIMATIONS (PERFORMANCE-OPTIMIZED) ---
 const initShowcaseAnimations = () => {
+  if (prefersReducedMotion) return;
+
   const isMobile = window.innerWidth <= 768;
   const xOffset = isMobile ? 65 : 130;
   const rotAngle = isMobile ? 6 : 13;
@@ -295,6 +302,7 @@ const initFeaturesTabsCarousel = () => {
   };
 
   const switchTab = (index, immediate = false) => {
+    if (prefersReducedMotion) immediate = true;
     if (index === currentTab && !immediate) return;
     if (isAnimating && !immediate) return;
 
@@ -310,6 +318,7 @@ const initFeaturesTabsCarousel = () => {
       const isActive = i === index;
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.tabIndex = isActive ? 0 : -1;
     });
 
     // Update ambient glow
@@ -361,8 +370,23 @@ const initFeaturesTabsCarousel = () => {
       e.preventDefault();
       switchTab(i);
       if (window.innerWidth <= 768) {
-        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        btn.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
       }
+    });
+
+    btn.addEventListener('keydown', (event) => {
+      if (isAnimating) return;
+
+      let nextIndex;
+      if (event.key === 'ArrowRight') nextIndex = (i + 1) % tabBtns.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (i - 1 + tabBtns.length) % tabBtns.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabBtns.length - 1;
+      else return;
+
+      event.preventDefault();
+      tabBtns[nextIndex].focus();
+      switchTab(nextIndex);
     });
   });
 
@@ -377,7 +401,7 @@ const initFeaturesTabsCarousel = () => {
   });
 
   // Entrance scroll animation
-  if (section) {
+  if (section && !prefersReducedMotion) {
     gsap.from(['.features-section-header', '.features-tabs-bar', '.features-stage-wrapper'], {
       y: 35,
       opacity: 0,
@@ -408,6 +432,8 @@ const initNavbarProgress = () => {
 };
 
 const initCTAAnimation = () => {
+  if (prefersReducedMotion) return;
+
   gsap.from('.final-cta-section > *', {
     y: 50,
     opacity: 0,
@@ -423,6 +449,7 @@ const initCTAAnimation = () => {
 
 // --- MAGNETIC CTA BUTTON EFFECT (Vercel & Linear style) ---
 const initMagneticCTA = () => {
+  if (prefersReducedMotion) return;
   // Only enable on desktop with fine mouse pointer
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
@@ -519,6 +546,8 @@ const initFAQ = () => {
 };
 
 const initFAQAnimation = () => {
+  if (prefersReducedMotion) return;
+
   gsap.from('.faq-header', {
     y: 30,
     opacity: 0,
@@ -534,6 +563,8 @@ const initFAQAnimation = () => {
 
 // --- PHASE 6: UNIFIED PORTAL ZOOM & TEXT OVERLAY (MOBILE 60 FPS OPTIMIZED) ---
 const initPortalZoom = () => {
+  if (prefersReducedMotion) return;
+
   const stage = document.querySelector('.portal-stage');
   const title = document.querySelector('.portal-title');
   const words = gsap.utils.toArray('.reveal-word');
@@ -623,6 +654,8 @@ const initPortalZoom = () => {
 
 // --- SVG VECTOR STROKE DRAW (LANDO NORRIS SIGNATURE EFFECT) ---
 const initSVGPathDrawing = () => {
+  if (prefersReducedMotion) return;
+
   const path = document.querySelector('.nav-logo-path');
   if (path && path.getTotalLength) {
     const len = path.getTotalLength();
@@ -642,7 +675,7 @@ init3DHeroParallax();
 initShowcaseAnimations();
 initFeaturesTabsCarousel();
 initPortalZoom();
-initNavbarProgress();
+if (!prefersReducedMotion) initNavbarProgress();
 initSVGPathDrawing();
 initFAQ();
 initFAQAnimation();
@@ -656,22 +689,63 @@ const mobileMenuClose = document.getElementById('mobile-menu-close');
 const mobileLinks = document.querySelectorAll('.mobile-link');
 
 if (hamburgerBtn && mobileMenu) {
+  const setMobileMenuOpen = (isOpen) => {
+    mobileMenu.classList.toggle('active', isOpen);
+    mobileMenu.style.visibility = isOpen ? 'visible' : '';
+    mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) {
+      mobileMenu.removeAttribute('inert');
+      document.body.style.overflow = 'hidden';
+      if (mobileMenuClose) mobileMenuClose.focus();
+    } else {
+      mobileMenu.setAttribute('inert', '');
+      document.body.style.overflow = '';
+      hamburgerBtn.focus();
+    }
+  };
+
   hamburgerBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('active');
-    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    setMobileMenuOpen(hamburgerBtn.getAttribute('aria-expanded') !== 'true');
   });
 
   if (mobileMenuClose) {
     mobileMenuClose.addEventListener('click', () => {
-      mobileMenu.classList.remove('active');
-      document.body.style.overflow = '';
+      setMobileMenuOpen(false);
     });
   }
 
   mobileLinks.forEach(link => {
     link.addEventListener('click', () => {
-      mobileMenu.classList.remove('active');
-      document.body.style.overflow = '';
+      setMobileMenuOpen(false);
+      const target = link.hash ? document.getElementById(link.hash.slice(1)) : null;
+      if (target) {
+        requestAnimationFrame(() => target.focus({ preventScroll: true }));
+      }
     });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!mobileMenu.classList.contains('active')) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMobileMenuOpen(false);
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+    const focusableElements = mobileMenu.querySelectorAll('a[href], button:not([disabled])');
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+    if (!firstElement || !lastElement) return;
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
   });
 }

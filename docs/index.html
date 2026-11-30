@@ -140,8 +140,10 @@
 
 
 
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <!-- Floating Pill Navbar -->
-  <nav class="floating-navbar">
+  <nav class="floating-navbar" aria-label="Main navigation">
     <div class="nav-brand">
       <svg width="24" height="24" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path class="nav-logo-path"
@@ -165,25 +167,27 @@
       <a href="https://www.reddit.com/r/FlickTrove/" target="_blank">Reddit</a>
       <a href="https://github.com/Alle-0/FlickTrove" target="_blank">GitHub</a>
     </div>
-    <div class="hamburger-menu" id="hamburger-btn">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+    <button type="button" class="hamburger-menu" id="hamburger-btn" aria-label="Open menu"
+      aria-controls="mobile-menu" aria-expanded="false">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
         stroke-linejoin="round">
         <line x1="3" y1="12" x2="21" y2="12"></line>
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
-    </div>
+    </button>
   </nav>
 
   <!-- Mobile Overlay Menu -->
-  <div class="mobile-menu-overlay" id="mobile-menu">
-    <div class="mobile-menu-close" id="mobile-menu-close">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+  <nav class="mobile-menu-overlay" id="mobile-menu" role="dialog" aria-modal="true"
+    aria-label="Mobile navigation" aria-hidden="true" inert>
+    <button type="button" class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
         stroke-linejoin="round">
         <line x1="18" y1="6" x2="6" y2="18"></line>
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
-    </div>
+    </button>
     <div class="mobile-menu-content">
       <a href="#features" class="mobile-link">Features</a>
       <a href="#faq" class="mobile-link">FAQ</a>
@@ -193,7 +197,7 @@
       <a href="https://www.reddit.com/r/FlickTrove/" target="_blank" class="mobile-link">Reddit</a>
       <a href="https://github.com/Alle-0/FlickTrove" target="_blank" class="mobile-link">GitHub</a>
     </div>
-  </div>
+  </nav>
 
   <div class="scroll-progress-container">
     <div class="scroll-progress-bar"></div>
@@ -206,7 +210,7 @@
     <div class="global-glow glow-3"></div>
   </div>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Phase 1: Hero Section (Two-Column Layout) -->
     <section class="hero" id="hero">
       <div class="hero-container">
@@ -311,7 +315,7 @@
     </section>
 
     <!-- Phase 3: Core Capabilities Tab Carousel (Raycast & Igloo Style) -->
-    <section class="features-carousel-section" id="features">
+    <section class="features-carousel-section" id="features" tabindex="-1">
       <div class="features-carousel-container">
         <!-- Section Header -->
         <div class="features-section-header">
@@ -323,28 +327,30 @@
 
         <!-- Interactive Tab Navigation (FlickTrove Sliding Pill) -->
         <div class="features-tabs-bar" role="tablist" aria-label="Feature Tabs">
-          <div class="tab-sliding-pill" id="tabSlidingPill"></div>
+          <div class="tab-sliding-pill" id="tabSlidingPill" aria-hidden="true"></div>
 
-          <button class="feature-tab-btn active" data-tab="0" role="tab" aria-selected="true"
-            aria-controls="feature-panel-0">
+          <button id="feature-tab-0" class="feature-tab-btn active" data-tab="0" role="tab" tabindex="0"
+            aria-selected="true" aria-controls="feature-panel-0">
             <span class="tab-icon">
-              <img src="./assets/readme_icons/ricarica_cloud.svg" alt="Universal Sync" class="tab-icon-img" width="18"
+              <img src="./assets/readme_icons/ricarica_cloud.svg" alt="" class="tab-icon-img" width="18"
                 height="18">
             </span>
             <span class="tab-title">Universal Sync</span>
           </button>
 
-          <button class="feature-tab-btn" data-tab="1" role="tab" aria-selected="false" aria-controls="feature-panel-1">
+          <button id="feature-tab-1" class="feature-tab-btn" data-tab="1" role="tab" tabindex="-1"
+            aria-selected="false" aria-controls="feature-panel-1">
             <span class="tab-icon">
-              <img src="./assets/readme_icons/palette.svg" alt="Alive with Color" class="tab-icon-img" width="18"
+              <img src="./assets/readme_icons/palette.svg" alt="" class="tab-icon-img" width="18"
                 height="18">
             </span>
             <span class="tab-title">Alive with Color</span>
           </button>
 
-          <button class="feature-tab-btn" data-tab="2" role="tab" aria-selected="false" aria-controls="feature-panel-2">
+          <button id="feature-tab-2" class="feature-tab-btn" data-tab="2" role="tab" tabindex="-1"
+            aria-selected="false" aria-controls="feature-panel-2">
             <span class="tab-icon">
-              <img src="./assets/readme_icons/smartphone.svg" alt="100% Offline-First" class="tab-icon-img" width="18"
+              <img src="./assets/readme_icons/smartphone.svg" alt="" class="tab-icon-img" width="18"
                 height="18">
             </span>
             <span class="tab-title">100% Offline-First</span>
@@ -357,7 +363,8 @@
           <div class="features-ambient-glow" id="featuresAmbientGlow"></div>
 
           <!-- PANEL 0: Universal Sync & Import -->
-          <div class="feature-panel active" id="feature-panel-0" data-panel="0" role="tabpanel">
+          <div class="feature-panel active" id="feature-panel-0" data-panel="0" role="tabpanel"
+            aria-labelledby="feature-tab-0" tabindex="0">
             <div class="panel-content-grid">
               <div class="panel-info">
                 <span class="panel-kicker cyan-kicker">Cloud Ecosystem</span>
@@ -436,7 +443,8 @@
           </div>
 
           <!-- PANEL 1: Alive with Color -->
-          <div class="feature-panel" id="feature-panel-1" data-panel="1" role="tabpanel">
+          <div class="feature-panel" id="feature-panel-1" data-panel="1" role="tabpanel"
+            aria-labelledby="feature-tab-1" tabindex="0">
             <div class="panel-content-grid">
               <div class="panel-info">
                 <span class="panel-kicker red-kicker">Material You</span>
@@ -472,7 +480,8 @@
           </div>
 
           <!-- PANEL 2: 100% Offline-First -->
-          <div class="feature-panel" id="feature-panel-2" data-panel="2" role="tabpanel">
+          <div class="feature-panel" id="feature-panel-2" data-panel="2" role="tabpanel"
+            aria-labelledby="feature-tab-2" tabindex="0">
             <div class="panel-content-grid">
               <div class="panel-info">
                 <span class="panel-kicker emerald-kicker">Offline Architecture</span>
@@ -610,7 +619,7 @@
     </section>
 
     <!-- Phase 5: Premium FAQ Section -->
-    <section class="faq-section" id="faq">
+    <section class="faq-section" id="faq" tabindex="-1">
       <div class="faq-header">
         <h2>FAQ</h2>
         <p>Everything you need to know about FlickTrove.</p>
@@ -770,7 +779,7 @@
     </section>
 
     <!-- Phase 5.5: Support the Indie Developer (Horizontal 2-Column Tip Jar) -->
-    <section class="support-dev-section" id="support">
+    <section class="support-dev-section" id="support" tabindex="-1">
       <!-- Visual Anchor / Section Kicker -->
       <div class="support-kicker">
         <span class="kicker-line"></span>
