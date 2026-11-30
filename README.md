@@ -150,6 +150,7 @@ FlickTrove is not just a tracker — it's a personal cinema companion custom-bui
 
   **Tracking, Diary & Sharing**
   - 🎬 **Episodic TV Tracking**: Check off episodes and seasons, track next air dates, monitor up-to-date status, and preserve watched episode history even when dropping or pausing shows.
+  - 🔔 **Follow Actors & Directors**: Follow people from their profiles and browse upcoming films and series in a release timeline or calendar, with optional local alerts for newly listed projects and release days.
   - 📡 **Media Server Live Scrobbling (Jellyfin, Plex, Emby)**: Real-time automated scrobbling and episode tracking from self-hosted media servers via a personal Cloudflare Worker webhook with household user filtering, anti-avalanche protection, and built-in setup guides.
   - 🎟️ **Advance Screenings & Festival Previews**: Long-press the action button on unreleased titles to log festival or press screenings (Cannes, Venice) prior to commercial release.
   - 📸 **Cinematic Story Card Sharing**: High-fidelity shareable cards in 9:16, 1:1, 4:5, and 16:9 with dynamic color extraction and vibe stickers.
@@ -301,7 +302,6 @@ FlickTrove is constantly evolving. In the future, the app will expand beyond a p
 - [ ] **Public Shareable Folders:** Make any folder public and shareable via link — let anyone browse your curated collections on the web.
 - [ ] **Web & PWA Client:** Access your FlickTrove library, watchlist, ratings, and custom collections from any desktop browser.
 - [ ] **Social Integration:** Follow your cinephile friends and browse their personal libraries, ratings, and trophy rooms.
-- [ ] **Follow Actors & Directors:** Real-time alert feed the moment a followed director or actor announces a new project.
 - [ ] **Calendar Integration:** Sync upcoming premiere dates and TV air dates directly to your Google Calendar.
 
 ---

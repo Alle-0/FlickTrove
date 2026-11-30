@@ -58,7 +58,7 @@
       <div class="legal-glass-panel">
         <div class="legal-header">
           <h1><span class="text-gradient">Privacy Policy</span></h1>
-        <p class="updated-date">Last Updated: November 26, 2026</p>
+        <p class="updated-date">Last Updated: November 30, 2026</p>
       </div>
 
       <div class="legal-content">
@@ -72,6 +72,7 @@
           <li><strong>Personal Library Data:</strong> Movie and TV show tracking lists, custom folders, watch time
             statistics, personal ratings, and comments. By default, this data is stored locally on your device using a Room
             database, but can be synced to the cloud.</li>
+          <li><strong>Followed People &amp; Release Alerts:</strong> If you follow an actor or director, the app stores their TMDB person ID and basic public profile details on your device, along with your notification preference. For signed-in, non-guest accounts, the followed person ID, name, profile path, department, per-person notification mute setting, and follow/update timestamps are synchronized in a private, user-scoped Firestore collection. Guest follow data remains local. The app periodically requests public profile and credit metadata from TMDB; upcoming credits and detected updates are cached locally in Room. Optional new-project and release-day alerts are generated locally on your device and respect the app notification setting, per-person mute setting, and Android notification permission. These alerts are not sent to other users.</li>
           <li><strong>Collaborative Shared Folders:</strong> When creating or joining a Collaborative Shared Folder via temporary alphanumeric invite codes (<code>FT-XXXXX</code>) or direct links, folder metadata (title, description, color tag), membership records (your user ID, public display name, assigned role), and curated media items are stored in our cloud infrastructure (Supabase). Your public display name, avatar, and items you add or remove from the shared folder are visible solely to other participating members of that specific folder (up to 25 simultaneous members).</li>
           <li><strong>Anonymous Global Ratings:</strong> When you assign a rating to a movie or a TV show, your rating score is mathematically aggregated (averaged) with ratings from other users to generate a "Global FlickTrove Rating". This global rating is completely anonymous, public to all users, and cannot be traced back to your personal profile or identity.</li>
           <li><strong>Cinematic Taste Profile (Taste Vector):</strong> To support personalized recommendation scoring and future social compatibility features (such as opt-in friend matchmaking), the App periodically (at most once every 30 days, and only when you actively open the app) computes an aggregated, non-sensitive mathematical summary of your preferred genres, eras, and favorite creators. This compact vector is stored securely within your private account space in Firestore, does not expose your granular browsing history, and is permanently deleted if you request account deletion.</li>
@@ -91,9 +92,9 @@
         <p>FlickTrove integrates with third-party platforms to enrich your cinematic experience:</p>
         <ul>
           <li><strong>Payment Processors (PayPal & Ko-fi):</strong> Voluntary contributions to the project are processed externally by PayPal (PayPal Inc.) and Ko-fi (Ko-fi Labs Ltd). These payment gateways operate as independent data controllers for billing and processing your payments in accordance with their respective privacy policies. FlickTrove only receives the transactional confirmation payload necessary to verify supporter badges and does not process financial payment details.</li>
-          <li><strong>TMDB, TheTVDB, OMDB, Trakt & SIMKL APIs:</strong> Movie, TV show, ratings, and actor details, including
+          <li><strong>TMDB, TheTVDB, OMDB, Trakt &amp; SIMKL APIs:</strong> Movie, TV show, ratings, and actor details, including
             promotional images and posters, are dynamically fetched from The Movie Database (TMDB), TheTVDB, Open Movie Database
-            (OMDB), Trakt.tv, and SIMKL.</li>
+            (OMDB), Trakt.tv, and SIMKL. When you follow a person, their TMDB ID is used to retrieve public profile and credit information for your release feed.</li>
           <li><strong>Trakt.tv & SIMKL Account Synchronization:</strong> If you choose to connect your Trakt or SIMKL account,
             FlickTrove securely authenticates via industry-standard OAuth 2.0 (including PKCE) to synchronize your watch history,
             personal ratings, watchlist, and custom lists/folders between your device and their cloud platforms. Please refer to the
