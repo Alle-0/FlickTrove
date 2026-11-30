@@ -2530,7 +2530,7 @@ body {
   .showcase-section {
     overflow-x: hidden !important;
     width: 100vw;
-    height: 130vh !important;
+    height: 100svh !important;
   }
 
   .sticky-container {
@@ -2539,7 +2539,7 @@ body {
     flex-direction: column !important;
     justify-content: center !important;
     align-items: center !important;
-    height: 100vh;
+    height: 100svh;
     padding: 20px 0;
     box-sizing: border-box;
   }

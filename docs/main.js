@@ -197,6 +197,36 @@ const initShowcaseAnimations = () => {
 
   gsap.set('.phone', { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, force3D: true });
 
+  // Pinned scroll scenes can intercept touch momentum when the CSS section is compact.
+  // On mobile, keep the showcase static and let normal finger scrolling continue.
+  if (isTouchDevice || isMobile) {
+    gsap.set('.left-phone', {
+      xPercent: -xOffset,
+      rotation: -rotAngle,
+      scale: 0.94,
+      force3D: true
+    });
+    gsap.set('.right-phone', {
+      xPercent: xOffset,
+      rotation: rotAngle,
+      scale: 0.94,
+      force3D: true
+    });
+    gsap.set('.center-phone', {
+      scale: 1.02,
+      force3D: true
+    });
+    gsap.set('.showcase-bg-text', {
+      opacity: 1,
+      scale: 1
+    });
+    gsap.set('.phone-label', {
+      opacity: 1,
+      y: 0
+    });
+    return;
+  }
+
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: '.showcase-section',
