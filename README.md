@@ -162,7 +162,7 @@ FlickTrove is not just a tracker — it's a personal cinema companion custom-bui
   - 🌍 **28+ Languages, Full RTL & Regional Age Ratings**: Native localization across 29 locales (🇮🇹 🇬🇧 🇺🇸 🇩🇪 🇪🇸 🇫🇷 🇧🇷 🇵🇹 🇷🇺 🇮🇳 🇯🇵 🇰🇷 🇨🇳 🇹🇼 🇮🇩 🇹🇷 🇵🇱 🇳🇱 🇨🇿 🇺🇦 🇭🇺 🇷🇴 🇸🇪 🇬🇷 🇻🇳 🇹🇭 🇸🇦 🇩🇰 🇫🇮) with full RTL mirroring and regional certifications (MPAA, Eirin, KMRB, LSF, RTÜK, FSK, CNC, ICAA, ClassInd, CBFC, BBFC, Kijkwijzer, KAVI).
   - 🎨 **Seasonal Adaptive App Icons**: Themed launcher icons (Halloween, Christmas) with an in-app live preview carousel.
   - 🔄 **Universal Data Import**: Recognizes exports from **Letterboxd**, **IMDb**, **Trakt.tv**, **SIMKL**, **TVTime**, **Serializd**, **Cinemaniac**, and custom **CSV/JSON/YAML**.
-  - 🛡️ **Privacy & Safe Environment**: Content reporting and full local backup export/import, with app diagnostics and feature-usage analytics disclosed in the Privacy Policy.
+  - 🛡️ **Privacy & Safe Environment**: Content reporting and full local backup export/import.
 
 </details>
 
@@ -320,7 +320,7 @@ FlickTrove is completely free and ad-free. If this app is helping you organize y
 
 > [!TIP]
 > **🎯 Google Play Store Goal (€25 / $25)**  
-> FlickTrove is 100% free and ad-free. Limited app diagnostics and feature-usage analytics are described in the Privacy Policy. Any support on [Ko-fi](https://ko-fi.com/alle0) helps cover the one-time $25 Google Play Console registration fee to keep the app available on the store. Any support is hugely appreciated, never expected!
+> FlickTrove is 100% free and ad-free. Any support on [Ko-fi](https://ko-fi.com/alle0) helps cover the one-time $25 Google Play Console registration fee to keep the app available on the store. Any support is hugely appreciated, never expected!
 
 <br>
 
