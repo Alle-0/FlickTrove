@@ -150,6 +150,7 @@ FlickTrove is not just a tracker — it's a personal cinema companion custom-bui
 
   **Tracking, Diary & Sharing**
   - 🎬 **Episodic TV Tracking**: Check off episodes and seasons, track next air dates, monitor up-to-date status, and preserve watched episode history even when dropping or pausing shows.
+  - 👥 **Multi-Account Switching**: Keep separate movie and TV libraries for multiple registered accounts on one device. Switch from the Account screen or long-press the Account tab to open the quick picker; Guest uses one shared library.
   - 🔔 **Follow Actors & Directors**: Follow people from their profiles and browse upcoming films and series in a release timeline or calendar, with optional local alerts for newly listed projects and release days.
   - 📡 **Media Server Live Scrobbling (Jellyfin, Plex, Emby)**: Real-time automated scrobbling and episode tracking from self-hosted media servers via a personal Cloudflare Worker webhook with household user filtering, anti-avalanche protection, and built-in setup guides.
   - 🎟️ **Advance Screenings & Festival Previews**: Long-press the action button on unreleased titles to log festival or press screenings (Cannes, Venice) prior to commercial release.
@@ -286,10 +287,11 @@ Design is the true crown jewel of FlickTrove.
 Once the app is launched:
 
 1. Log in with Google, email/password, or jump straight in as a **Guest** (with full offline-first functionality).
-2. Use the search bar or natural language keywords to find movies, TV series, actors, and directors.
-3. Mark titles as "To Watch" (Watchlist), "Watched", or organize them into bespoke custom folders.
-4. Log multiple viewings, customize watch dates, assign emotional *"Vibes"*, and record private diary notes.
-5. Relive your cinematic journey in the **Diary** (Timeline & Calendar views), explore your viewing stats in the **Stats** tab, use **Surprise Me** when indecisive, and showcase your unlocked achievements in the **Trophy Room**.
+2. Switch between saved registered accounts from the Account screen, or long-press the Account tab to open the quick picker. Each registered account has a separate library; Guest is one shared library.
+3. Use the search bar or natural language keywords to find movies, TV series, actors, and directors.
+4. Mark titles as "To Watch" (Watchlist), "Watched", or organize them into bespoke custom folders.
+5. Log multiple viewings, customize watch dates, assign emotional *"Vibes"*, and record private diary notes.
+6. Relive your cinematic journey in the **Diary** (Timeline & Calendar views), explore your viewing stats in the **Stats** tab, use **Surprise Me** when indecisive, and showcase your unlocked achievements in the **Trophy Room**.
 
 ---
 

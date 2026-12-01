@@ -58,7 +58,7 @@
       <div class="legal-glass-panel">
         <div class="legal-header">
           <h1><span class="text-gradient">Privacy Policy</span></h1>
-        <p class="updated-date">Last Updated: November 30, 2026</p>
+        <p class="updated-date">Last Updated: December 1, 2026</p>
       </div>
 
       <div class="legal-content">
@@ -72,6 +72,7 @@
           <li><strong>Personal Library Data:</strong> Movie and TV show tracking lists, custom folders, watch time
             statistics, personal ratings, and comments. By default, this data is stored locally on your device using a Room
             database, but can be synced to the cloud.</li>
+          <li><strong>Saved Accounts &amp; Local Account Metadata:</strong> If you save registered accounts for switching on this device, the App stores each account's Firebase user ID, email address, display name, profile photo URL, and provider type in private app storage. Each registered account has a separate local Room library; Guest uses one shared local library. On the first launch after the account-storage update, the existing local database is assigned to the currently signed-in account, or to Guest if no registered account is active. FlickTrove does not store account passwords. If you choose to save an email/password credential, Android's Credential Manager handles that credential.</li>
           <li><strong>Followed People &amp; Release Alerts:</strong> If you follow an actor or director, the app stores their TMDB person ID and basic public profile details on your device, along with your notification preference. For signed-in, non-guest accounts, the followed person ID, name, profile path, department, per-person notification mute setting, and follow/update timestamps are synchronized in a private, user-scoped Firestore collection. Guest follow data remains local. The app periodically requests public profile and credit metadata from TMDB; upcoming credits and detected updates are cached locally in Room. Optional new-project and release-day alerts are generated locally on your device and respect the app notification setting, per-person mute setting, and Android notification permission. These alerts are not sent to other users.</li>
           <li><strong>Collaborative Shared Folders:</strong> When creating or joining a Collaborative Shared Folder via temporary alphanumeric invite codes (<code>FT-XXXXX</code>) or direct links, folder metadata (title, description, color tag), membership records (your user ID, public display name, assigned role), and curated media items are stored in our cloud infrastructure (Supabase). Your public display name, avatar, and items you add or remove from the shared folder are visible solely to other participating members of that specific folder (up to 25 simultaneous members).</li>
           <li><strong>Anonymous Global Ratings:</strong> When you assign a rating to a movie or a TV show, your rating score is mathematically aggregated (averaged) with ratings from other users to generate a "Global FlickTrove Rating". This global rating is completely anonymous, public to all users, and cannot be traced back to your personal profile or identity.</li>
@@ -79,6 +80,7 @@
           <li><strong>Authentication & Cloud Sync:</strong> If you choose to enable cloud synchronization, we use
             Firebase Authentication and Firebase Cloud Storage to securely store and sync your library across your
             devices.</li>
+          <li><strong>Account-Aware Push Notifications:</strong> If push notifications are enabled, Firebase Cloud Messaging (FCM) device tokens may be associated with registered accounts saved on this device. Push data includes the intended account ID so the App can route the notification to the corresponding local library. By default, notifications may be delivered for saved accounts; the optional current-account-only setting restricts them to the active account. The App does not use this routing to merge account libraries.</li>
           <li><strong>Anonymous Diagnostic &amp; Usage Logs:</strong> We collect anonymized diagnostic data, stack traces,
             crash breadcrumbs, and strictly non-PII aggregated feature usage events via Firebase Crashlytics and Google Analytics to identify software bugs, improve
             app stability, and understand anonymized feature usage without personally identifying you (never logging titles, search text, comments, emails, or user IDs).</li>
@@ -117,16 +119,15 @@
 
         <h2>3. Data Security & Retention</h2>
         <p>We implement industry-standard security practices to protect your data. All communication between the
-          FlickTrove app and cloud servers (Firebase and TMDB) is encrypted in transit using SSL/TLS. Local database
-          data remains on your physical device and can be wiped at any time by uninstalling the app or clearing app
-          data.</p>
+          FlickTrove app and cloud servers (Firebase and TMDB) is encrypted in transit using SSL/TLS. Account-specific
+          local databases and saved account metadata remain on your physical device and can be wiped by uninstalling the
+          app or clearing app data.</p>
 
         <h2>4. Your Rights & Data Deletion</h2>
         <p>You maintain full ownership and control over your data. At any time, you can:</p>
         <ul>
-          <li>Export or delete your local library directly from the app settings.</li>
-          <li>Request complete deletion of your synced cloud account and associated data by contacting our support team
-            or using the in-app account deletion option.</li>
+          <li>Export or delete a local library from the app settings. Removing a saved account from this device deletes its local library and saved account metadata from this device, but does not delete the Firebase account or its cloud data.</li>
+          <li>Request deletion of your Firebase account and associated cloud data through the in-app account deletion flow or by contacting our support team. This is separate from removing an account from a device.</li>
         </ul>
 
         <h2>5. Changes to This Policy</h2>

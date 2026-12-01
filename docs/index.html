@@ -8,7 +8,7 @@
 
   <!-- SEO & Meta Tags -->
   <meta name="description"
-    content="FlickTrove is the ultimate offline-first personal cinema and TV show library for Android. Track your movies, build custom folders, and see your stats.">
+    content="FlickTrove is an offline-first Android cinema and TV library. Track titles, build custom folders, manage multiple accounts with separate libraries, and explore your stats.">
   <meta name="keywords" content="movies, tv shows, tracker, cinema, android app, trakt, tmdb, offline library">
   <meta name="author" content="FlickTrove">
   <meta name="robots" content="index, follow">
@@ -20,7 +20,7 @@
   <meta property="og:url" content="https://alle-0.github.io/FlickTrove/">
   <meta property="og:title" content="FlickTrove — Premium Cinema & TV Show Tracker">
   <meta property="og:description"
-    content="FlickTrove is the ultimate offline-first personal cinema and TV show library for Android. Track your movies, build custom folders, and see your stats.">
+    content="FlickTrove is an offline-first Android cinema and TV library. Track titles, build custom folders, manage multiple accounts with separate libraries, and explore your stats.">
   <meta property="og:image" content="https://alle-0.github.io/FlickTrove/assets/icon-512.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
@@ -32,7 +32,7 @@
   <meta name="twitter:url" content="https://alle-0.github.io/FlickTrove/">
   <meta name="twitter:title" content="FlickTrove — Premium Cinema & TV Show Tracker">
   <meta name="twitter:description"
-    content="FlickTrove is the ultimate offline-first personal cinema and TV show library for Android. Track your movies, build custom folders, and see your stats.">
+    content="FlickTrove is an offline-first Android cinema and TV library. Track titles, build custom folders, manage multiple accounts with separate libraries, and explore your stats.">
   <meta name="twitter:image" content="https://alle-0.github.io/FlickTrove/assets/icon-512.png">
 
   <!-- Favicon -->
@@ -60,7 +60,7 @@
         "@id": "https://alle-0.github.io/FlickTrove/#app",
         "name": "FlickTrove",
         "headline": "Premium Cinema & TV Show Tracker",
-        "description": "FlickTrove is the ultimate offline-first personal cinema and TV show library for Android. Track your movies, build custom folders, and see your stats.",
+        "description": "FlickTrove is an offline-first Android cinema and TV library. Track titles, build custom folders, manage multiple accounts with separate libraries, and explore your stats.",
         "operatingSystem": "Android",
         "applicationCategory": "EntertainmentApplication",
         "image": "https://alle-0.github.io/FlickTrove/assets/icon-512.png",
@@ -103,6 +103,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. FlickTrove is built from the ground up with an offline-first architecture. Your watched history, custom folders, lists, and statistics are stored locally on your device with lightning-fast Room database queries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use multiple accounts on one device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. FlickTrove lets you switch between saved registered accounts on one device, with a separate library for each. Long-press the Account tab to open the quick picker. Guest is one shared library, not a way to create additional Guest profiles."
             }
           },
           {
@@ -666,6 +674,22 @@
                 <p>Yes. FlickTrove is built from the ground up with an offline-first architecture. Your watched history,
                   custom folders, lists, and statistics are stored locally on your device with lightning-fast Room
                   database queries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false" onclick="toggleFAQ(this, event)">
+            <span>Can I use multiple accounts on one device?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer-wrapper">
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Yes. FlickTrove lets you switch between saved registered accounts on one device, with a separate
+                  library for each. Long-press the Account tab to open the quick picker. Guest is one shared library,
+                  not a way to create additional Guest profiles.</p>
               </div>
             </div>
           </div>
