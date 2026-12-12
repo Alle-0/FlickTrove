@@ -143,7 +143,7 @@ FlickTrove is not just a tracker — it's a personal cinema companion custom-bui
   - 🎠 **Cinematic Discovery & Home Feed**: Auto-scrolling **Hero Spotlight Carousel** showcasing trending titles with official logo overlays.
   - 🎲 **Surprise Me ("Scrivi" & Voice)**: Free-form prompt composer with hands-free voice dictation, the dual-engine pill switcher (`[AI • 3 | ALGO • ∞]`), and single-pick reveal guided by the IRIS living mascot.
   - 🥇 **Top 10 FlickTrove & 📈 Box Office Insights**: Daily community Top 10 alongside domestic/international box office weekends and all-time records.
-  - 🎭 **Cinematic Sagas & Franchises**: Dedicated chronological timelines for major universes (MCU, Star Wars, Middle-earth, Alien, MonsterVerse, etc.) with scoped episodic season badges (`[📺 STAGIONE 1]`) and completion tracking.
+  - 🎭 **Cinematic Sagas & Franchises**: Dedicated chronological timelines for major universes (MCU, Star Wars, Middle-earth, Alien, MonsterVerse, Spider-Man, Venom, X-Men, etc.) with linked universe cards, scoped episodic season badges (`[📺 STAGIONE 1]`), and completion tracking.
   - 📁 **Custom Folders**: Bespoke folders with a custom Color Wheel, rich descriptions, and flexible sorting.
   - 📰 **Film Magazine & Streaming Providers**: Curated editorial news, JustWatch streaming/rent/buy availability via TMDB, and HD in-app YouTube trailers.
   - 🔍 **Cinema Mood Discovery**: Triple-engine semantic search (Cloudflare Vectorize `bge-m3`, Gemini 3.5 Flash Lite, Local IR Engine v3) with editorial magazine cards, intrinsic quote bars, and gold rating badges across all 29 languages.
@@ -155,7 +155,7 @@ FlickTrove is not just a tracker — it's a personal cinema companion custom-bui
   - 📡 **Media Server Live Scrobbling (Jellyfin, Plex, Emby)**: Real-time automated scrobbling and episode tracking from self-hosted media servers via a personal Cloudflare Worker webhook with household user filtering, anti-avalanche protection, and built-in setup guides.
   - 🎟️ **Advance Screenings & Festival Previews**: Long-press the action button on unreleased titles to log festival or press screenings (Cannes, Venice) prior to commercial release.
   - 📸 **Cinematic Story Card Sharing**: High-fidelity shareable cards in 9:16, 1:1, 4:5, and 16:9 with dynamic color extraction and vibe stickers.
-  - 📊 **Advanced Statistics, Flow Persona & Wrapped**: Watch time breakdowns, genre distributions, release decade heatmaps, top actors/directors, and shareable Wrapped PNG cards.
+  - 📊 **Advanced Statistics, Flow Persona & Yearly Wrapped**: Watch time breakdowns, genre distributions, release decade heatmaps, top actors/directors, and interactive Yearly Wrapped stories with dynamic palette extraction and shareable PNG cards.
   - 🌍 **Global Anonymous Ratings**: Idempotent anonymous ratings alongside TMDB, IMDb, Rotten Tomatoes, and Metacritic scores.
   - 📅 **Release Reminders**: Local calendar notifications and customizable alert schedules for premieres and new episodes.
 

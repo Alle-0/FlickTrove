@@ -58,7 +58,7 @@
       <div class="legal-glass-panel">
         <div class="legal-header">
           <h1><span class="text-gradient">Privacy Policy</span></h1>
-        <p class="updated-date">Last Updated: December 1, 2026</p>
+        <p class="updated-date">Last Updated: December 12, 2026</p>
       </div>
 
       <div class="legal-content">
@@ -109,6 +109,7 @@
             connects directly to Everyeye.it and BadTaste.it (Italian) or Collider.com and ScreenRant.com (English) to retrieve public RSS feeds. Your
             device's IP address is exposed to these publishers during this request.</li>
           <li><strong>Cloudflare Workers & Vectorize:</strong> Semantic mood searches query high-dimensional vector embeddings (<code>bge-m3</code>) hosted on Cloudflare Workers and Vectorize with sub-second latency. No user accounts, personal identities, or IP-linked profiles are stored on Cloudflare. Cloudflare Workers also act as an edge-caching reverse proxy for OMDB ratings requests and as a stateless webhook gateway for Media Server Live Scrobbling (Plex, Jellyfin, Emby) to route authenticated scrobble events to your Firestore library without storing playback logs on Cloudflare.</li>
+          <li><strong>DNS-over-HTTPS Fallback (Cloudflare &amp; Google Public DNS):</strong> When the device's system DNS fails or returns non-routable loopback/placeholder addresses (such as <code>0.0.0.0</code> or <code>127.0.0.1</code>), the App's HTTP client may perform a fallback DNS-over-HTTPS lookup via Cloudflare (<code>cloudflare-dns.com</code>) or Google Public DNS (<code>dns.google</code>) solely to resolve API hostnames and maintain connectivity. Only the requested domain name and standard connection metadata (such as your device's IP address) are sent to the resolver.</li>
           <li><strong>Google Gemini AI (via Cloudflare AI Gateway & Supabase):</strong> When opting into AI Mode for Cinema Mood Discovery, user prompt queries and candidate movie overviews are processed using Gemini (Gemini 3.5 Flash Lite) via Supabase Edge Functions and Cloudflare AI Gateway to generate tailored cinephile rationales. Personal profile information, private watch histories, or account identifiers are never transmitted to Google AI.</li>
           <li><strong>Google ML Kit (On-Device AI Translation &amp; Subject Segmentation):</strong> Movie synopses can be translated locally and 3D spatial depth backdrop effects are processed using
             Google ML Kit. All translation and image segmentation is performed entirely on your physical device without sending text, images, or reading
