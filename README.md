@@ -2,7 +2,7 @@
 
 <img src="docs/assets/Icon.svg" alt="FlickTrove Logo - Android Cinema & TV Tracker" width="100" height="100" />
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=2DD4BF&height=180&section=header&text=FlickTrove&fontSize=80&fontAlignY=40&fontColor=ffffff" alt="FlickTrove Banner" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=venom&color=2DD4BF&height=180&section=header&text=FlickTrove&fontSize=80&fontAlignY=40&fontColor=ffffff" alt="FlickTrove - Free Android Movie and TV Show Tracker" width="100%" />
 
 ### *The personal cinema & TV show companion for Android.*
 
@@ -22,7 +22,7 @@
   <a href="#support-the-project">Support</a>
 </p>
 
-*A fluid 60/120 FPS glassmorphic interface with dynamic poster-driven theming, full **TMDB** catalog, **Trakt & SIMKL** sync, and 100% offline-first tracking — crafted in **Kotlin** & **Jetpack Compose**.*
+**FlickTrove** is a free, ad-free **movie and TV show tracker for Android**. Track episodes, organize your watchlist and diary, discover films by mood, and sync with **Trakt & SIMKL** — powered by **TMDB** with 100% offline-first tracking, dynamic poster-driven theming, and a fluid 60/120 FPS glassmorphic interface crafted in **Kotlin** & **Jetpack Compose**.
 
 </div>
 
