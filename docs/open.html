@@ -276,15 +276,16 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: var(--type-badge-bg);
-      border: 1px solid var(--accent-border);
+      background: rgba(10, 14, 22, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
       border-radius: 100px;
       padding: 4px 12px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--accent);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
       letter-spacing: 0.6px;
       text-transform: uppercase;
       z-index: 3;
@@ -816,7 +817,8 @@
       tv: i18n.type_tv,
       person: i18n.type_person,
       collection: i18n.type_collection,
-      folder: (langKey === 'it' ? 'Cartella Condivisa' : 'Shared Folder')
+      folder: (langKey === 'it' ? 'Cartella Condivisa' : 'Shared Folder'),
+      public_folder: (langKey === 'it' ? 'Cartella Pubblica' : 'Public Folder')
     };
     typeBadge.textContent = typeLabels[type] || i18n.type_fallback;
 
@@ -824,7 +826,29 @@
     const userAgent = navigator.userAgent || '';
     const isAndroid = /android/i.test(userAgent);
 
-    if (type === 'folder' || code) {
+    if (type === 'public_folder' && id) {
+      const encodedId = encodeURIComponent(id);
+      const customScheme = `flicktrove://public_folder/${encodedId}`;
+      const androidIntentUri = `intent://public_folder/${encodedId}#Intent;scheme=flicktrove;package=com.cinetrack;end`;
+      const targetUri = isAndroid ? androidIntentUri : customScheme;
+
+      btnOpenApp.href = targetUri;
+      btnOpenApp.style.display = 'flex';
+      divider.style.display = 'flex';
+
+      const folderTitle = t || (langKey === 'it' ? 'Cartella Pubblica' : 'Public Folder');
+      titleEl.textContent = folderTitle;
+      titleEl.classList.remove('skeleton');
+
+      metaEl.textContent = i18n.fallback_meta;
+      metaEl.classList.remove('skeleton');
+      document.title = `${folderTitle} — FlickTrove`;
+
+      if (p) {
+        const fullPoster = p.startsWith('http') ? p : `${TMDB_IMAGE_BASE}w780${p}`;
+        setPoster(fullPoster);
+      }
+    } else if (type === 'folder' || code) {
       const folderCode = code || id || '';
       const encodedCode = encodeURIComponent(folderCode);
       const customScheme = `flicktrove://join?code=${encodedCode}`;
@@ -1010,7 +1034,7 @@
 
     // --- Fetch metadata from TMDB or URL params ---
     async function fetchTmdb() {
-      if (type === 'folder' || code) return;
+      if (type === 'folder' || type === 'public_folder' || code) return;
       if (!id) { showFallback(i18n.invalid_link); return; }
 
       if (t) {
